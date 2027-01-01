@@ -1,7 +1,6 @@
 #ifndef DYNAMIC_LIST_HPP
 #define DYNAMIC_LIST_HPP
 
-// Project-owned singly linked list. STL containers are not allowed.
 template <typename T>
 class DynamicList {
 public:
@@ -73,4 +72,24 @@ void DynamicList<T>::clear() {
     size_ = 0;
 }
 
+template <typename T>
+template <typename Pred>
+bool DynamicList<T>::removeFirstIf(Pred pred){
+    Item* prev = nullptr;
+    Item* curr = head_;
+    while(curr != nullptr){
+        if(pred(curr->value)){
+            if(prev == nullptr) head_ = curr->next;
+            else prev->next = curr->next;
+
+            if(curr == tail_) tail_ = prev;
+            delete curr;
+            size_--;
+            return true;
+        }
+        prev = curr;
+        curr = curr->next;
+    }
+    return false;
+}
 #endif
