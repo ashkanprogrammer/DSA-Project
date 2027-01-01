@@ -33,12 +33,16 @@ private:
 
 template <typename T>
 DynamicList<T>::~DynamicList() {
-    // TODO
+    clear();
 }
 
 template <typename T>
-void DynamicList<T>::pushBack(const T& /*value*/) {
-    // TODO
+void DynamicList<T>::pushBack(const T& value) {
+    Item* item = new Item{value, nullptr};
+    if(head_ == nullptr) head_ = item;
+    else tail_->next = item;
+    tail_ = item;
+    size_++;
 }
 
 template <typename T>
