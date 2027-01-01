@@ -1,23 +1,24 @@
 #include "HashTable.hpp"
 
 HashTable::HashTable() {
-    // TODO
 }
 
 HashTable::~HashTable() {
-    // TODO: delete owned nodes and table memory.
+    for(int i = 0; i < N; i++)
+        for(auto* j = chain[i].head(); j != nullptr ; j = j->next)
+            delete j->value;
 }
 
-void HashTable::insert(Node* /*node*/) {
+void HashTable::insert(Node* node) {
     // TODO
 }
 
-Node* HashTable::find(int /*number*/) const {
+Node* HashTable::find(int number) const {
     // TODO
     return nullptr;
 }
 
-int HashTable::hash(int /*number*/) const {
+int HashTable::hash(int number) const {
     // TODO
     return 0;
 }
