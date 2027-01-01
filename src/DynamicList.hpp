@@ -22,11 +22,8 @@ public:
     Item* head() const; 
     void clear();
 
-    // TODO: add any extra operations you need, for example:
-    //   void pushFront(const T& value);
-    //   void popFront();
-    //   template <typename Pred> bool removeFirstIf(Pred pred);
-    // Removal must keep head_, tail_ and size_ correct.
+    template <typename Pred>
+    bool removeFirstIf(Pred pred);
 
 private:
     Item* head_ = nullptr;
