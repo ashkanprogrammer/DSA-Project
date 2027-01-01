@@ -18,7 +18,7 @@ public:
 private:
     int hash(int number) const;
 
-    const int N = 1009;
+    static const int N = 1009;
     DynamicList<Node*> chain[N];
 };
 

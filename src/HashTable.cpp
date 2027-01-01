@@ -10,15 +10,23 @@ HashTable::~HashTable() {
 }
 
 void HashTable::insert(Node* node) {
-    // TODO
+    if(node == nullptr) return;
+    Node* ex = find(node->number);
+    if(ex != nullptr){
+        if(ex != node) 
+            delete node;
+        return;
+    }
+    chain[hash(node->number)].pushBack(node);
 }
 
 Node* HashTable::find(int number) const {
-    // TODO
+    for(auto* i = chain[hash(number)].head(); i != nullptr; i = i->next)
+        if (i->value->number == number)
+            return item->value;
     return nullptr;
 }
 
 int HashTable::hash(int number) const {
-    // TODO
-    return 0;
+    return static_cast<int>(static_cast<unsigned int>(number) % N);
 }
