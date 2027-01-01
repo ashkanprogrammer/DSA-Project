@@ -23,7 +23,7 @@ void HashTable::insert(Node* node) {
 Node* HashTable::find(int number) const {
     for(auto* i = chain[hash(number)].head(); i != nullptr; i = i->next)
         if (i->value->number == number)
-            return item->value;
+            return i->value;
     return nullptr;
 }
 
